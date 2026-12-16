@@ -148,3 +148,7 @@ details > *:last-child { margin-bottom: 16px; }
 .site-footer { padding: 30px 0 44px; text-align: center; color: var(--muted); font-size: 15px; }
 .site-footer nav { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
 .site-footer a { color: var(--ink); }
+
+@media (max-width: 480px) {
+  .btn { font-size: 16px; padding: 12px 20px; white-space: nowrap; }
+}
