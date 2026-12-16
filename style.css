@@ -1,0 +1,150 @@
+/* Paw Pop site: chunky cartoon look matching the game. */
+:root {
+  --ink: #2b1a12;
+  --sky: #3fa9e0;
+  --sky-light: #bfe8ff;
+  --yellow: #ffe066;
+  --orange: #ff9f1c;
+  --pink: #e84393;
+  --pink-light: #ff8fb8;
+  --green: #5cc93b;
+  --paper: #fffaf0;
+  --muted: #6b5a50;
+  --radius: 22px;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: linear-gradient(180deg, #8fd3f2 0%, #d9f2ff 55%, #fffaf0 100%) fixed;
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+a { color: #1b6fb5; font-weight: 700; }
+a:hover { color: var(--pink); }
+
+img { max-width: 100%; display: block; }
+
+.wrap { width: min(1040px, 100% - 40px); margin: 0 auto; }
+.narrow { width: min(760px, 100% - 40px); margin: 0 auto; }
+
+/* Header */
+.site-header { padding: 18px 0; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand img { width: 48px; height: 48px; border-radius: 12px; border: 3px solid var(--ink); }
+.brand span { font-size: 24px; font-weight: 900; letter-spacing: 0.5px; }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav a {
+  text-decoration: none; color: var(--ink); font-weight: 800;
+  padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.75);
+  border: 3px solid var(--ink);
+}
+.nav a:hover, .nav a[aria-current="page"] { background: var(--yellow); color: var(--ink); }
+
+/* Hero */
+.hero-art {
+  border: 5px solid var(--ink); border-radius: calc(var(--radius) + 6px);
+  overflow: hidden; box-shadow: 0 8px 0 rgba(43, 26, 18, 0.35);
+  background: #8fd3f2;
+}
+.hero-art img { width: 100%; aspect-ratio: 3840 / 1646; object-fit: cover; }
+
+.intro { text-align: center; padding: 34px 0 10px; }
+.intro .app-icon {
+  width: 120px; height: 120px; margin: 0 auto 16px; border-radius: 27px;
+  border: 4px solid var(--ink); box-shadow: 0 6px 0 rgba(43, 26, 18, 0.35);
+}
+
+.cartoon {
+  font-weight: 900; line-height: 1.05; margin: 0;
+  color: var(--yellow);
+  text-shadow:
+    -3px 0 0 var(--ink), 3px 0 0 var(--ink), 0 -3px 0 var(--ink), 0 3px 0 var(--ink),
+    -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 2px 2px 0 var(--ink),
+    3px 6px 0 var(--ink);
+}
+h1.cartoon { font-size: clamp(44px, 9vw, 80px); }
+h1.cartoon .pop { color: var(--pink-light); }
+h2.cartoon { font-size: clamp(30px, 5vw, 40px); color: #fff; margin-bottom: 18px; }
+
+.tagline { font-size: clamp(19px, 2.6vw, 23px); font-weight: 800; margin: 18px auto 6px; max-width: 640px; }
+.sub { color: var(--muted); margin: 0 auto; max-width: 620px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 30px; border-radius: 999px;
+  border: 4px solid var(--ink); box-shadow: 0 5px 0 rgba(43, 26, 18, 0.4);
+  font-weight: 900; font-size: 20px; text-decoration: none; color: #fff;
+  background: linear-gradient(180deg, #7ee05a, #3fae2a);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+.btn:hover { color: #fff; transform: translateY(-2px); }
+.btn.soon { background: linear-gradient(180deg, #6b6b78, #2b2b33); cursor: default; }
+.btn.soon:hover { transform: none; }
+.btn small { display: block; font-size: 12px; font-weight: 800; opacity: 0.9; text-shadow: none; }
+.cta { margin: 26px 0 8px; }
+
+/* Cards */
+.section { padding: 40px 0; }
+.section.center { text-align: center; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card {
+  background: var(--paper); border: 4px solid var(--ink); border-radius: var(--radius);
+  padding: 22px; box-shadow: 0 6px 0 rgba(43, 26, 18, 0.25); text-align: left;
+}
+.card h3 { margin: 0 0 6px; font-size: 21px; font-weight: 900; }
+.card p { margin: 0; color: var(--muted); }
+.card .emoji { font-size: 34px; line-height: 1; margin-bottom: 10px; }
+
+.shots { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.shots img {
+  width: 100%; border-radius: 18px; border: 4px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(43, 26, 18, 0.25); background: #fff;
+}
+
+/* Long-form pages (privacy, support) */
+.doc {
+  background: var(--paper); border: 4px solid var(--ink); border-radius: var(--radius);
+  padding: clamp(22px, 5vw, 44px); box-shadow: 0 8px 0 rgba(43, 26, 18, 0.25);
+  margin: 10px auto 40px;
+}
+.doc h1 { font-size: clamp(30px, 6vw, 42px); font-weight: 900; margin: 0 0 4px; line-height: 1.15; }
+.doc h2 { font-size: 23px; font-weight: 900; margin: 32px 0 8px; }
+.doc h3 { font-size: 19px; font-weight: 900; margin: 22px 0 4px; }
+.doc p, .doc li { color: #3d2c24; }
+.doc ul { padding-left: 22px; }
+.doc li { margin: 4px 0; }
+.doc .meta { color: var(--muted); font-weight: 700; margin: 0 0 18px; }
+.doc table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 16px; }
+.doc th, .doc td { text-align: left; padding: 10px; border-bottom: 2px solid #eadfce; vertical-align: top; }
+.doc th { background: #fff1c9; }
+.callout {
+  background: #e9f7ff; border: 3px solid var(--ink); border-radius: 16px;
+  padding: 16px 20px; margin: 18px 0;
+}
+.contact-box {
+  text-align: center; background: #fff1c9; border: 4px solid var(--ink); border-radius: 18px;
+  padding: 22px; margin: 22px 0;
+}
+.contact-box .email { font-size: clamp(19px, 4vw, 24px); font-weight: 900; word-break: break-all; }
+
+details {
+  border: 3px solid var(--ink); border-radius: 16px; background: #fff; margin: 12px 0; padding: 0 18px;
+}
+summary { cursor: pointer; font-weight: 900; padding: 14px 0; font-size: 18px; }
+details[open] summary { border-bottom: 2px dashed #eadfce; margin-bottom: 8px; }
+details > *:last-child { margin-bottom: 16px; }
+
+/* Footer */
+.site-footer { padding: 30px 0 44px; text-align: center; color: var(--muted); font-size: 15px; }
+.site-footer nav { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.site-footer a { color: var(--ink); }
